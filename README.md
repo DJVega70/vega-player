@@ -1,44 +1,55 @@
-# Vega Player: setup (about 10 minutes, one time)
+# Vega Player 2.0
 
-Vega Player is a Symfonium-style app for your Spotify library. It browses your
-playlists, albums and Liked Songs, and it controls the Spotify app on your phone.
-The sound comes from the Spotify app and goes out through your USB DAC.
+A Spotify-style player for your Spotify library. It runs on your S26 Ultra (through your USB DAC)
+and in Chrome or Edge on your Book 4 and X1 Pro.
 
-You need: a Spotify Premium account and a free GitHub account.
+**What's new in 2.0**
+- **Playlists:** make new playlists, add songs, and remove songs (tap ⋮ on any song)
+- **Queue:** add any song to Up next
+- **Likes:** save or remove songs from Liked Songs (heart on the Now Playing screen, or ⋮)
+- **Lyrics:** synced lyrics that scroll with the song. Tap a line to jump there. Lyrics come from LRCLIB, a free lyrics library.
+- **Play on your computer:** on the Book 4 or X1 Pro, Vega Player now plays the music itself, in the browser.
+  It shows up as "Vega Player (Windows)" in your device list, like the Spotify web player.
+- **Volume slider** for devices that allow it
+- **Wide-screen Now Playing:** album art on the left, lyrics on the right
 
-## 1. Put the app online (GitHub Pages)
-1. Sign in at github.com, then click **New repository**. Name it `vega-player`,
-   make it **Public**, and click Create.
-2. Click **uploading an existing file**. Drag in every file from this folder
-   (index.html, manifest.json, sw.js, the three icon PNGs), then click **Commit changes**.
-3. Go to **Settings → Pages**. Under Branch, pick `main` and `/ (root)`, then click Save.
-4. After about a minute, the app is live at
-   `https://YOUR-GITHUB-NAME.github.io/vega-player/`
+## Upgrading from 1.0 (about 5 minutes)
 
-## 2. Register it with Spotify
-1. Go to developer.spotify.com/dashboard, sign in with your Premium account,
-   and click **Create app**.
-2. Name: Vega Player. Description: anything you like.
-3. **Redirect URI**: enter your GitHub Pages address from step 1.4, with the trailing slash.
-   The app also shows this address on its first screen, ready to copy.
-4. Tick **Web API**, accept the terms, and click Save.
-5. Copy the **Client ID**.
+1. **Upload the new files to GitHub.** On github.com, open your `vega-player` repository and click
+   **Add file → Upload files**. Drag in `index.html`, `sw.js` and `README.md` from this folder, then click
+   **Commit changes**. Give GitHub Pages a minute or two to update.
+2. **Turn on the Web Playback SDK** (needed for playing on your computer). Go to
+   developer.spotify.com/dashboard, open your Vega Player app, then **Settings → Edit**. Under
+   "APIs used", tick **Web Playback SDK** next to Web API, and click **Save**.
+3. **Reconnect once.** Open Vega Player. A **Reconnect** banner shows on Home. Tap it, then approve.
+   Spotify asks again because 2.0 needs permission to edit playlists, save likes and play in the browser.
+   Do this once on each device (phone, Book 4, X1 Pro).
+4. On the phone, if the old version still shows, close the app fully and open it again.
 
-## 3. Install it on the S26 Ultra
-1. Open your GitHub Pages address in **Chrome** on the phone.
-2. Paste the Client ID and tap **Connect Spotify**, then approve.
-3. In Chrome, open the ⋮ menu and tap **Add to Home screen → Install**.
+Your Client ID and Redirect URI stay the same.
 
-## 4. Listening through the KA11
-- In the Spotify app, go to Settings → Audio quality and set Streaming
-  (and Downloading) to **Lossless**.
-- Plug in the KA11 and the H200, open Spotify once so the phone shows up as a
-  device, then play from Vega Player.
-- If you tap Play and nothing happens, tap the speaker icon and pick your phone.
+## Fresh setup (if starting from scratch)
+
+1. **Put the app online.** Make a public GitHub repository named `vega-player`, upload every file in this
+   folder, then go to **Settings → Pages**, pick branch `main` and `/ (root)`, and click Save. The app is
+   then at `https://YOUR-GITHUB-NAME.github.io/vega-player/`.
+2. **Register it with Spotify.** At developer.spotify.com/dashboard, click **Create app**. Set the
+   Redirect URI to your GitHub Pages address (with the trailing slash). Tick **Web API** and **Web Playback SDK**,
+   then save and copy the **Client ID**.
+3. **Connect.** Open the address, paste the Client ID, tap **Connect Spotify**, and approve.
+4. **Install it.** On the phone, use Chrome's ⋮ menu → **Add to Home screen → Install**. On Windows, use
+   Chrome's or Edge's **Install app** icon in the address bar.
+
+## Listening through your DAC (phone)
+- In the Spotify app: Settings → Audio quality → set Streaming and Downloading to **Lossless**.
+- Plug in the DAC, open Spotify once so the phone shows up as a device, then play from Vega.
+- On the phone, the sound always comes from the Spotify app. Playing inside the browser only works on computers.
+  That limit is Spotify's.
 
 ## Limits
-- Spotify's sound always plays in the Spotify app and passes through Android's
-  audio mixer, so it isn't bit-perfect. No third-party app can change that.
-- Spotify only shows the song list for playlists you own. Playlists you follow
-  still play when you tap **Play**.
-- Spotify Development Mode apps allow 5 users, which is plenty for personal use.
+- **Offline:** Spotify keeps downloaded music inside its own app, so Vega can't save songs. Turn on
+  **Download** for a playlist or album in the Spotify app. For your own files offline, use Vega Hi-Res.
+- Spotify's sound passes through the operating system's mixer, so it isn't bit-perfect.
+- Spotify only lists the songs in playlists you own. Playlists you follow still play when you tap Play.
+- Spotify needs Premium for its developer apps and allows 5 users per app, which is plenty for personal use.
+- Some songs have no lyrics in LRCLIB yet. Vega says so when it can't find any.

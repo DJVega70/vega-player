@@ -1,5 +1,5 @@
 // Vega Player service worker: keeps the app shell available, never caches Spotify data.
-const CACHE = 'vega-v1';
+const CACHE = 'vega-v2';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
